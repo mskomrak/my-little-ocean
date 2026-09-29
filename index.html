@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#08243a" />
+    <title>My Little Ocean</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #08243a;
+        overscroll-behavior: none;
+      }
+
+      body {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: none;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+
+      #game-root {
+        position: fixed;
+        inset: 0;
+      }
+
+      #game-root canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /*
+       * Portrait is not an MVP orientation. Instead of text-heavy instructions
+       * the child sees a single animated device-rotation cue.
+       */
+      #rotate-cue {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        background: rgba(5, 30, 47, 0.96);
+      }
+
+      @media (orientation: portrait) {
+        #rotate-cue {
+          display: flex;
+        }
+      }
+
+      .rotate-device {
+        position: relative;
+        width: 78px;
+        height: 132px;
+        border: 6px solid #dff3ff;
+        border-radius: 18px;
+        animation: rotate-hint 2.4s ease-in-out infinite;
+      }
+
+      .rotate-device::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 7px;
+        width: 32px;
+        height: 5px;
+        border-radius: 3px;
+        background: #dff3ff;
+        transform: translateX(-50%);
+      }
+
+      @keyframes rotate-hint {
+        0%,
+        12% {
+          transform: rotate(0deg);
+        }
+        45%,
+        62% {
+          transform: rotate(90deg);
+        }
+        95%,
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rotate-device {
+          animation: none;
+          transform: rotate(90deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-root"></div>
+    <div id="rotate-cue" role="presentation" aria-hidden="true">
+      <div class="rotate-device"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
