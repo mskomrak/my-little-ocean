@@ -1,7 +1,43 @@
-node_modules
-dist
-coverage
-.DS_Store
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Vite / Vitest
+.vite/
 *.local
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
 *.log
-.vite
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Browser test artifacts
+test-results/
+playwright-report/
+
+# Editors and IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local agent settings
+.claude/settings.local.json
