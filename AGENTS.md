@@ -2,6 +2,30 @@
 
 This repository is a touch-first game for children aged approximately 3–6.
 
+## Stack and commands
+
+TypeScript, Phaser 3, Vite, Vitest, ESLint, Prettier. Progress is stored locally in `localStorage`.
+
+```bash
+npm run dev           # Vite dev server, exposed on the LAN for device testing
+npm run check         # typecheck + lint + test + build
+npm run format:check  # Prettier check (not included in `check`)
+```
+
+## Code map
+
+- `src/animals/` — data-driven animal definitions and registry
+- `src/activities/` — activity logic (bubble pop, find animal, color match, counting)
+- `src/scenes/` — Phaser scenes, one per screen or activity
+- `src/interaction/` — generic touch handling and hit testing
+- `src/progress/` — shared, versioned save data (`saveGame.ts`, `ProgressStore.ts`)
+- `src/ui/` — reusable UI pieces, including safe-area handling (`safeArea.ts`)
+- `src/art/`, `src/audio/`, `src/reef/`, `src/entities/` — visuals, sound, background, game objects
+- `src/localization/` — UI strings
+- `tests/` — Vitest tests for pure logic
+
+Extend the existing module for a responsibility instead of adding a parallel one.
+
 ## Platform priority
 
 1. iPad
@@ -34,6 +58,8 @@ In order:
 - required multi-touch gestures
 - ads or in-app purchases
 - accounts, backend services, or online-only dependencies
+- flashing or strobing effects
+- sudden loud sounds
 
 ## Interaction rules
 
@@ -42,7 +68,7 @@ Essential gameplay must work with one finger.
 Interactions should:
 
 - use generous hit areas
-- respond quickly
+- respond quickly, with perceptible feedback within roughly 100–200 ms
 - tolerate rapid and repeated taps
 - avoid long input lockouts
 - provide clear visual and/or audio feedback
@@ -74,6 +100,18 @@ Before significant architectural changes:
 3. avoid parallel abstractions for the same responsibility
 4. update architecture documentation when a decision intentionally changes
 
+## Progress data
+
+Saved progress must survive app updates.
+
+- When the save shape changes, bump `SAVE_VERSION` in `src/progress/saveGame.ts`.
+- Add a migration or salvage path so existing saves are not lost.
+- Cover the change with a test in `tests/saveGame.test.ts`.
+
+## Testing
+
+Tests cover deterministic logic, not Phaser scenes. Put rules, round generation, and state changes in plain TypeScript modules that can be tested without Phaser, and keep scenes thin.
+
 ## iOS/iPadOS requirements
 
 - respect safe areas
@@ -85,14 +123,16 @@ Before significant architectural changes:
 
 ## Completion checks
 
-For code changes, run the relevant available checks before finishing. As the repository gains them, this should normally include:
+For code changes, run before finishing:
 
-- tests
-- typecheck
-- lint
-- production build
+- `npm run check`
+- `npm run format:check`
 
 Report any check that cannot be run or does not pass.
+
+## Commits
+
+Use Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
 
 ## Documentation to read
 
@@ -102,10 +142,16 @@ For substantial work, read the relevant project documents:
 - `docs/TODDLER-UX.md`
 - `docs/ARCHITECTURE.md`
 
+For touch, layout, audio, or other device-specific changes, also read:
+
+- `docs/DEVICE-TESTING.md`
+
 For milestone work, also read:
 
 - `docs/ROADMAP.md`
 - the relevant file under `docs/tasks/`
+
+Keep `docs/ROADMAP.md` current when adding or changing activities.
 
 ## Requirement conflicts
 
